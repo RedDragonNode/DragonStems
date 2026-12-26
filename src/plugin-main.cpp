@@ -444,6 +444,16 @@ void FrontendEvent(enum obs_frontend_event event, void *)
 
 } // namespace
 
+MODULE_EXPORT const char *obs_module_name(void)
+{
+	return obs_module_text("PluginName");
+}
+
+MODULE_EXPORT const char *obs_module_description(void)
+{
+	return obs_module_text("Description");
+}
+
 bool obs_module_load(void)
 {
 	Settings::Get().Load();
